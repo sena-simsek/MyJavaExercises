@@ -5,14 +5,42 @@ public class Main {
 
        Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter the temperature: ");
-        double temperature = scanner.nextDouble();
+        double first;
+        double second;
+        char operator;
+        double result = 0;
+        boolean valid = true;
 
-        System.out.print("Convert to Celsius or Fahrenheit?(C or F) ");
-        String choice = scanner.next().toUpperCase();
+        System.out.print("Enter the first number: ");
+        first = scanner.nextDouble();
 
-        double celOrFah = (choice.equals("C")) ?  (temperature - 32)/1.8 : (temperature * 1.8) + 32 ;
-        System.out.printf("%.1f",celOrFah,choice);
+        System.out.print("Enter an operator (+, -, *, /, ^): ");
+        operator = scanner.next().charAt(0);
+
+        System.out.print("Enter the second number: ");
+        second = scanner.nextDouble();
+
+        switch(operator){
+            case '+' -> result = first + second;
+            case '-' -> result = first - second;
+            case '*' -> result = first * second;
+            case '/' -> {
+                if (second == 0){
+                    System.out.println("Cannot divide by zero!");
+                    valid = false;
+                } else {
+                    result = first / second;
+                }
+            }
+            case '^' -> result = Math.pow(first,second);
+            default -> {
+                System.out.println("Invalid operator!");
+                valid = false;
+            }
+        }
+        if (valid){
+            System.out.println(result);
+        }
 
         scanner.close();
     }
